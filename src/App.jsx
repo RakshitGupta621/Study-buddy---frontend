@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { Toaster } from 'react-hot-toast';
 import toast from 'react-hot-toast';
 import { BookOpen } from 'lucide-react';
-import FileUpload from './components/FileUpload';
-import SummaryCard from './components/SummaryCard';
-import FlashCard from './components/FlashCard';
-import ChatInterface from './components/ChatInterface';
+import FileUpload from './components/FileUpload/FileUpload';
+import SummaryCard from './components/SummaryCard/SummaryCard';
+import FlashCard from './components/FlashCard/FlashCard';
+import ChatInterface from './components/Chat/Chat';
 import { uploadDocument, generateSummary, generateFlashcards, chatWithDocument } from './services/api';
 
 function App() {
@@ -58,7 +58,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
       <Toaster position="top-right" />
-      
+
       {/* Header */}
       <header className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-6">
@@ -111,8 +111,8 @@ function App() {
 
             {/* Flashcards Section */}
             <FlashCard
-              flashcards={flashcards} 
-              loading={loadingFlashcards} 
+              flashcards={flashcards}
+              loading={loadingFlashcards}
             />
 
             {/* Chat Section */}

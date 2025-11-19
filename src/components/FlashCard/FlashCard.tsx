@@ -1,10 +1,16 @@
-// src/components/FlashcardDeck.jsx
-import { useState } from 'react';
-import { CreditCard, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  CreditCard,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+} from 'lucide-react';
 
-const FlashCard = ({ flashcards, loading }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
+import {FlashcardDeckProps} from './FlashCard.types';
+
+const FlashCard: React.FC<FlashcardDeckProps> = ({ flashcards, loading }) => {
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [isFlipped, setIsFlipped] = useState<boolean>(false);
 
   if (loading) {
     return (
@@ -35,7 +41,7 @@ const FlashCard = ({ flashcards, loading }) => {
   };
 
   const handleFlip = () => {
-    setIsFlipped(!isFlipped);
+    setIsFlipped((prev) => !prev);
   };
 
   return (

@@ -1,17 +1,49 @@
-// src/components/SummaryCard.jsx
+// src/components/SummaryCard.tsx
+import React, {
+  useState,
+  useCallback,
+  useMemo,
+  type FC,
+  type MouseEvent,
+} from 'react';
 import { FileText, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { SummaryCardProps } from './SummaryCard.types';
 
-const SummaryCard = ({ summary, loading }) => {
+const SummaryCard: FC<SummaryCardProps> = ({ summary, loading }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(summary);
-    setCopied(true);
-    toast.success('Summary copied to clipboard!');
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const hasSummary = useMemo(() => !!summary, [summary]);
+
+  const handleCopy = useCallback(
+    (e: MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+      if (!summary) return;
+
+      navigator.clipboard.writeText(summary);
+      setCopied(true);
+      toast.success('Summary copied to clipboard!');
+
+      setTimeout(() => setCopied(false), 2000);
+    },
+    [summary]
+  );
+
+  const copyButtonContent = useMemo(
+    () =>
+      copied ? (
+        <>
+          <Check className="h-4 w-4" />
+          Copied!
+        </>
+      ) : (
+        <>
+          <Copy className="h-4 w-4" />
+          Copy
+        </>
+      ),
+    [copied]
+  );
 
   if (loading) {
     return (
@@ -21,15 +53,15 @@ const SummaryCard = ({ summary, loading }) => {
           <h2 className="text-xl font-semibold text-gray-800">Summary</h2>
         </div>
         <div className="space-y-3">
-          <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
-          <div className="h-4 bg-gray-200 rounded animate-pulse w-5/6"></div>
-          <div className="h-4 bg-gray-200 rounded animate-pulse w-4/6"></div>
+          <div className="h-4 bg-gray-200 rounded animate-pulse" />
+          <div className="h-4 bg-gray-200 rounded animate-pulse w-5/6" />
+          <div className="h-4 bg-gray-200 rounded animate-pulse w-4/6" />
         </div>
       </div>
     );
   }
 
-  if (!summary) {
+  if (!hasSummary) {
     return null;
   }
 
@@ -44,17 +76,7 @@ const SummaryCard = ({ summary, loading }) => {
           onClick={handleCopy}
           className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
         >
-          {copied ? (
-            <>
-              <Check className="h-4 w-4" />
-              Copied!
-            </>
-          ) : (
-            <>
-              <Copy className="h-4 w-4" />
-              Copy
-            </>
-          )}
+          {copyButtonContent}
         </button>
       </div>
       <div className="prose max-w-none">
